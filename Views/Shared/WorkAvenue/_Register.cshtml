@@ -1,0 +1,322 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Work_Avenue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: rgb(77,0,0);
+            background: linear-gradient(0deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 5%, rgba(255,0,0,1) 100%);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            opacity: 0;
+            animation: fadeIn .75s ease-in-out;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .register-container {
+            border-radius: 25px;
+            display: flex;
+            width: 900px;
+            height: 740px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .sideimage {
+            background: url('@Url.Content("~/img/register-container.png")') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            width: 50%;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 450px;
+            color: white;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Expanded form when input is focused */
+        .form-expanded {
+            width: 550px;
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            width: 360px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            transition: 0.5s;
+        }
+
+
+        .input-group1 {
+            display: flex;
+            flex-direction: column;
+            width: 165px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            margin-left: 45px;
+        }
+
+        .input-group2 {
+            display: flex;
+            flex-direction: column;
+            width: 165px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            margin-right: 50px;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            border-radius: 5px;
+            height: 40px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: 0.5s;
+        }
+
+            input:focus {
+                border: solid 3px #ffcc00;
+            }
+
+        #firstName, #lastName {
+            width: 150px;
+        }
+
+            #lastName:focus {
+                width: 170px;
+            }
+
+            #firstName:focus {
+                width: 170px;
+            }
+
+        .password-toggle-icon {
+            position: absolute;
+            top: 70%;
+            right: 10px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+            .password-toggle-icon i {
+                font-size: 18px;
+                color: #555;
+                transition: color 0.3s ease-in-out;
+            }
+
+                .password-toggle-icon i:hover {
+                    color: #000;
+                }
+
+        .button {
+            margin-top: 10px;
+            width: 150px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            color: white;
+            background-color: #f1c100;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+            .button:hover {
+                background: none;
+                color: white;
+            }
+
+        .extra-buttons {
+            margin-top: 10px;
+        }
+
+            .extra-buttons a {
+                text-decoration: none;
+                color: #ffcc00;
+                font-size: 16px;
+                transition: 0.3s;
+            }
+
+                .extra-buttons a:hover {
+                    text-decoration: underline;
+                }
+
+        img {
+            z-index: -1;
+        }
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        img {
+            position: fixed;
+            width: 1600px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .right {
+            animation-name: right;
+            animation-duration: 3s;
+        }
+
+        .left {
+            animation-name: left;
+            animation-duration: 3s;
+        }
+
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <img class="left" src="~/img/logbgleft.png">
+    <img class="right" src="~/img/logbgright.png">
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+                document.addEventListener("DOMContentLoaded", function () {
+            // Fade in effect on page load
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                document.body.style.transition = "opacity 1s ease-in";
+                document.body.style.opacity = "1";
+            }, 100);
+
+            const form = document.querySelector("form");
+            const inputs = document.querySelectorAll("input");
+            const passwordFields = document.querySelectorAll("#password, #confirmPassword");
+            const passwordIcons = document.querySelectorAll(".password-toggle-icon i");
+            const loginLink = document.querySelector('a[href="@Url.Action("Login", "WorkAvenue")"]');
+
+            // Expand form when input is focused
+            inputs.forEach(input => {
+                input.addEventListener("focus", () => {
+                    form.classList.add("form-expanded");
+                });
+
+                input.addEventListener("blur", () => {
+                    form.classList.remove("form-expanded");
+                });
+            });
+
+            // Ensure password icons start as "fa-eye-slash" (hidden by default)
+            passwordIcons.forEach(icon => {
+                icon.classList.add("fa-eye-slash");
+            });
+
+            // Toggle password visibility
+            document.querySelectorAll(".password-toggle-icon").forEach(iconContainer => {
+                iconContainer.addEventListener("click", function () {
+                    const inputField = this.previousElementSibling;
+                    const iconElement = this.querySelector("i");
+
+                    if (inputField.type === "password") {
+                        inputField.type = "text";
+                        iconElement.classList.remove("fa-eye-slash");
+                        iconElement.classList.add("fa-eye");
+                    } else {
+                        inputField.type = "password";
+                        iconElement.classList.remove("fa-eye");
+                        iconElement.classList.add("fa-eye-slash");
+                    }
+                });
+            });
+
+                    // Fade-out effect when clicking "Login" link
+        loginLink.addEventListener("click", function (event) {
+            event.preventDefault(); // Prevent immediate navigation
+            document.body.style.transition = "opacity 0.75s ease-out";
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                window.location.href = '@Url.Action("Login", "WorkAvenue")'; // MVC route instead of static HTML
+            }, 750);
+        });
+        });
+
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

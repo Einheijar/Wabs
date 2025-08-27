@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: url('/img/contact-bg12.png') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    animation: fadeIn .75s ease-in-out forwards;
+}
+
+.bg1, .bg2, .bg3 {
+    position: fixed;
+    width: 1600px;
+    height: 800px;
+    filter: drop-shadow(5px 5px 5px ssrgb(160, 9, 9));
+}
+
+.bg1 {
+    z-index: -1;
+    animation-name: arrow1;
+    animation-duration: 2s;
+    margin-bottom: 20px;
+}
+
+.bg2 {
+    z-index: -2;
+    animation-name: arrow2;
+    animation-duration: 3s;
+    margin-left: -200px;
+    margin-bottom: 20px;
+}
+
+.bg3 {
+    z-index: -3;
+    animation-name: arrow3;
+    animation-duration: 4s;
+    margin-left: 400px;
+    margin-bottom: 320px;
+}
+
+/* Navigation Bar */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: transparent;
+    transition: background 0.3s ease-in-out;
+}
+#adjust{
+    margin-left: 20px;
+}
+
+.logo {
+    margin: 20px 0;
+    height: 50px;
+    width: 100px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 5px 5px rgb(0, 0, 0, 0.3));
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+    nav ul li {
+        position: relative;
+    }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 400;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            nav ul li a:hover::after,
+            nav ul li a.active::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -5px;
+                width: 100%;
+                height: 3px;
+                background-color: white;
+            }
+
+@keyframes left {
+    from {
+        margin-left: -550px
+    }
+
+    to {
+        margin-left: -150px;
+    }
+}
+
+
+/* Hero Section */
+.hero {
+    max-width: 600px;
+    margin-top: 200px;
+    margin-left: 75px;
+    border-radius: 25px;
+    padding: 25px;
+    z-index: 10; /* Ensure it is in front */
+    position: relative; /* Needed for z-index to work */
+    background: rgba(0, 0, 0, 0.3); /* Darker background */
+    box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+}
+
+    .hero h1 {
+        font-size: 50px;
+        font-weight: 700;
+        margin: 0 0 0 -100px;
+        padding-bottom: 20px;
+    }
+
+        .hero h1 span {
+            color: #ffcc00;
+        }
+
+    .hero h3 {
+        font-size: 18px;
+        margin: 10px 0;
+    }
+
+    .hero p {
+        font-size: 14px;
+        margin: 20px 0;
+        line-height: 1.5;
+    }
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+    footer span {
+        font-weight: bold;
+        color: #ffcc00;
+    }
+
+.one, .two, .three, .four {
+    margin-top: -20px;
+    display: flex;
+    margin-left: 50px;
+}
+
+i {
+    margin-top: 17px;
+    margin-right: 15px;
+    margin-left: 70px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+@keyframes arrow1 {
+    from {
+        margin-left: -800px
+    }
+
+    to {
+        position: fixed;
+    }
+}
+
+@keyframes arrow2 {
+    from {
+        margin-left: -600px
+    }
+
+    to {
+        margin-left: -200px;
+    }
+}
+
+@keyframes arrow3 {
+    from {
+        margin-left: -400px
+    }
+
+    to {
+        margin-left: 400px;
+        margin-bottom: 320px;
+    }
+}
+
+
+#gmail {
+    text-decoration: underline;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.map-wrapper {
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+
+.contact-location-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 200px;
+    animation-name: left;
+    animation-duration: 2s;
+    margin-left: -150px;
+}
+
+.hero, .map-section {
+    width: 45%;
+    max-width: 600px;
+}
+
+.hero {
+    height: 50%;
+    margin-top: 50px;
+}
+
+.map-section {
+    margin-top: -50px;
+}
+
+.map-wrapper {
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .contact-location-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero, .map-section {
+        width: 90%;
+    }
+}

@@ -1,0 +1,104 @@
+﻿@model Work_Avenue.Models.Application
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ApplicationCSR</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group">
+                <label asp-for="FirstName" class="control-label"></label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LastName" class="control-label"></label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmailAddress" class="control-label"></label>
+                <input asp-for="EmailAddress" class="form-control" />
+                <span asp-validation-for="EmailAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ContactNumber" class="control-label"></label>
+                <input asp-for="ContactNumber" class="form-control" />
+                <span asp-validation-for="ContactNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Age" class="control-label"></label>
+                <input asp-for="Age" class="form-control" />
+                <span asp-validation-for="Age" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="JobPosition" class="control-label"></label>
+                <input asp-for="JobPosition" class="form-control" />
+                <span asp-validation-for="JobPosition" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="JobLocation" class="control-label"></label>
+                <input asp-for="JobLocation" class="form-control" />
+                <span asp-validation-for="JobLocation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PreferredInterviewDate" class="control-label"></label>
+                <input asp-for="PreferredInterviewDate" class="form-control" type="date" />
+                <span asp-validation-for="PreferredInterviewDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PreferredInterviewTime" class="control-label"></label>
+                <input asp-for="PreferredInterviewTime" class="form-control" type="time" />
+                <span asp-validation-for="PreferredInterviewTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoverLetter" class="control-label"></label>
+                <textarea asp-for="CoverLetter" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CoverLetter" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ResumePath" class="control-label"></label>
+                <input asp-for="Resume" class="form-control" type="file" accept=".pdf,.doc,.docx" />
+                <span asp-validation-for="Resume" class="text-danger"></span>
+                @if (!string.IsNullOrEmpty(Model.CurrentResumeName))
+                {
+                    <div class="mt-1">Current file: @Model.CurrentResumeName</div>
+                }
+                else
+                {
+                    <small class="text-muted">Please select a resume file</small>
+                }
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AdditionalDocumentsPath" class="control-label"></label>
+                <input asp-for="AdditionalDocuments" class="form-control" type="file" accept=".pdf,.doc,.docx,.zip" />
+                <span asp-validation-for="AdditionalDocuments" class="text-danger"></span>
+                @if (!string.IsNullOrEmpty(Model.CurrentAdditionalDocumentsName))
+                {
+                    <div class="mt-1">Current file: @Model.CurrentAdditionalDocumentsName</div>
+                }
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

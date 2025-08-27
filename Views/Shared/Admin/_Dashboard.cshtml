@@ -1,0 +1,922 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        .export-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            margin: 2px 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+            .export-dropdown a:hover {
+                color: #ffcc00;
+                background: rgba(255, 204, 0, 0.1);
+                transform: translateX(5px);
+            }
+
+            .export-dropdown a i {
+                width: 16px;
+                text-align: center;
+                opacity: 0.8;
+            }
+
+            .export-dropdown a:hover i {
+                opacity: 1;
+                color: #ffcc00;
+            }
+
+        .export-btn {
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .export-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+                background: linear-gradient(135deg, #ff9900, #ffcc00);
+            }
+
+            .export-btn:active {
+                transform: translateY(0);
+            }
+
+        /* Enhanced export dropdown container */
+        .export-dropdown {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.7));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .export.active .export-dropdown {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @@keyframes slideUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        /* Loading spinner styles */
+        .loading-spinner {
+            text-align: center;
+        }
+
+            .loading-spinner p {
+                margin-top: 10px;
+                font-size: 16px;
+            }
+
+        /* Modal enhancements */
+        .modal-backdrop {
+            backdrop-filter: blur(5px);
+        }
+
+        /* Responsive design for export dropdown */
+        @@media (max-width: 768px) {
+            .export
+
+        {
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .export-btn {
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        .export-dropdown {
+            width: 250px;
+            right: 0;
+        }
+
+            .export-dropdown a {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
+
+        }
+
+        /* Click outside to close enhancement */
+        .export-dropdown.closing {
+            animation: slideDown 0.2s ease-in;
+        }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .log-out {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            z-index: 1100;
+            transition: background 0.3s ease-in-out, opacity 0.5s ease-in-out;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            animation: 0.5ms;
+        }
+
+        body {
+            display: flex;
+            background: #ecf0f1;
+            transition: opacity 0.5s ease-in-out;
+            background: url('@Url.Content("~/img/adminbg.png")');
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            padding-top: 20px;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            color: white;
+            transition: left 0.3s ease-in-out;
+            padding: 20px 10px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+        }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .sidebar h2 {
+                text-align: center;
+                color: #ffcc00;
+                padding: 20px;
+            }
+
+            .sidebar ul {
+                list-style: none;
+            }
+
+                .sidebar ul li {
+                    padding: 15px 20px;
+                    display: flex;
+                    align-items: center;
+                    transition: 0.3s;
+                    cursor: pointer;
+                    color: white;
+                }
+
+                    .sidebar ul li:hover {
+                        box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                        border-radius: 10px;
+                        margin: 2px;
+                    }
+
+        .toggle-btn {
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: #ffcc00;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: left 0.3s ease-in-out;
+        }
+
+        .sidebar.active + .toggle-btn {
+            left: 260px;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 0;
+            padding: 55px;
+            transition: margin-left 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: calc(100% - 250px);
+        }
+
+        .sidebar.active ~ .main-content {
+            margin-left: 250px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+            padding-right: 16px;
+            position: relative;
+            z-index: -100;
+        }
+
+        .rectangle {
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            width: 200px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            transition: 0.3s;
+            color: white;
+        }
+
+            .rectangle:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            }
+
+        .account-info {
+            text-align: center;
+        }
+
+        .account-count {
+            font-size: 2em;
+            padding-top: 10px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .account-label {
+            font-size: 1.1em;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .rectangle-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-left: 200px;
+            margin-top: 40px;
+        }
+
+        .export {
+            position: fixed;
+            bottom: 20px;
+            right: 100px;
+            z-index: 1000;
+        }
+
+        .export-btn {
+            background-color: #ffcc00;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+            .export-btn:hover {
+                margin-bottom: 2px;
+                transition: all 0.2s ease;
+                box-shadow: none;
+            }
+
+        .export-dropdown {
+            display: none;
+            position: absolute;
+            bottom: 60px;
+            right: -50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            border-radius: 10px;
+            z-index: 1001;
+            width: 200px;
+            padding: 5px 10px 10px 5px;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+        }
+
+        .export.active .export-dropdown {
+            display: block;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .export-dropdown a {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+            .export-dropdown a:hover {
+                color: #ffcc00;
+            }
+
+        .profile-log {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+        }
+
+        .log-panel {
+            display: none;
+            position: fixed;
+            top: 110px;
+            right: 45px;
+            width: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1200;
+            transition: all 0.5s ease;
+            text-align: center;
+            margin-top: 5px;
+            margin-left: 25px;
+        }
+
+            .log-panel.active {
+                display: block;
+            }
+
+            .log-panel ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .log-panel ul li {
+                    margin: 20px 0;
+                    font-size: 17px;
+                    padding: 2px;
+                }
+
+                    .log-panel ul li a {
+                        color: #fff;
+                        text-decoration: none;
+                        transition: color 0.3s ease;
+                    }
+
+                        .log-panel ul li a:hover {
+                            color: #ffcc00;
+                        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Dashboard</h2>
+        <ul>
+            <li class="home-button"><a asp-action="Dashboard" style="color: white; text-decoration: none;"><i class="fas fa-home"></i> Home</a></li>
+            <li><a asp-action="RegisteredApplicants" style="color: white; text-decoration: none;"><i class="fas fa-users"></i> Registered Applicants</a></li>
+            <li><a asp-action="RegisteredAdmin" style="color: white; text-decoration: none;"><i class="ri ri-account-circle-fill"></i> Admin Registered</a></li>
+            <li><a asp-action="CsrApplicants" style="color: white; text-decoration: none;"><i class="fas fa-headset"></i> CSR Applicants</a></li>
+            <li><a asp-action="KasambahayApplicants" style="color: white; text-decoration: none;"><i class="fas fa-house-user"></i> Kasambahay Applicants</a></li>
+            <li><a asp-action="BackofficeApplicants" style="color: white; text-decoration: none;"><i class="fas fa-chair"></i> BackOffice Applicants</a></li>
+            <li><a asp-action="DataAnalystApplicants" style="color: white; text-decoration: none;"><i class="fas fa-database"></i> Data Analyst Applicants</a></li>
+            <li><a asp-action="DataEncoderApplicants" style="color: white; text-decoration: none;"><i class="fas fa-table"></i> Data Encoder Applicants</a></li>
+            <li><a asp-action="DataEntryApplicants" style="color: white; text-decoration: none;"><i class="fas fa-address-book"></i> Data Entry Applicants</a></li>
+            <li><a asp-action="OfficeStaffApplicants" style="color: white; text-decoration: none;"><i class="ri ri-home-office-fill"></i> Office Staff Applicants</a></li>
+            <li><a asp-action="RegisterAdmin" style="color: white; text-decoration: none;"><i class="fas fa-pencil-alt"></i> Add New Admin </a></li>
+        </ul>
+    </div>
+    <button class="toggle-btn">☰</button>
+
+    <div class="main-content">
+        <br>
+        <br>
+
+        <div class="rectangle-container">
+            <div class="rectangle"><div class="account-info"><i class="fas fa-users fa-2x"></i><p class="account-count" id="account-count">0</p><p class="account-label">Registered Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="ri ri-account-circle-fill ri-2x"></i><p class="account-count" id="account-count1">0</p><p class="account-label">Registered Admin</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-headset fa-2x"></i><p class="account-count" id="account-count2">0</p><p class="account-label">CSR Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-house-user fa-2x"></i><p class="account-count" id="account-count3">0</p><p class="account-label">Kasambahay Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-chair fa-2x"></i><p class="account-count" id="account-count4">0</p><p class="account-label">Back Office Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-database fa-2x"></i><p class="account-count" id="account-count5">0</p><p class="account-label">Data Analyst Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-table fa-2x"></i><p class="account-count" id="account-count6">0</p><p class="account-label">Data Encoder Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="fas fa-address-book fa-2x"></i><p class="account-count" id="account-count7">0</p><p class="account-label">Data Entry Applicants</p></div></div>
+            <div class="rectangle"><div class="account-info"><i class="ri ri-home-office-fill fa-2x"></i><p class="account-count" id="account-count8">0</p><p class="account-label">Office Staff Applicants</p></div></div>
+        </div>
+    </div>
+
+    <div class="log-out" id="logOutDiv">
+        <img src="~/img/profile-log.png" alt="Profile" class="profile-log">
+        <a style="text-decoration: none; color: white;">
+            Welcome @(ViewBag.CurrentUserName ?? "No User Found")
+        </a>
+    </div>
+
+    <!-- Log Panel with Profile Integration -->
+    <div class="log-panel">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <ul>
+                <li><a asp-controller="WorkAvenueAdmin" asp-action="Profile">Profile</a></li>
+                <li>
+                    <form method="post" asp-controller="AdminLogin" asp-action="Logout" style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" style="background: none; border: none; color: white; font-size: 17px; cursor: pointer; padding: 0; text-decoration: none;">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        }
+        else
+        {
+            <ul>
+                <li><a href="/WorkAvenue/Login">Login</a></li>
+                <li><a href="/WorkAvenue/Register">Register</a></li>
+            </ul>
+        }
+    </div>
+
+    <div class="export">
+        <button class="dropdown-button export-btn" onclick="toggleExportDropdown()">
+            <i class="fas fa-file-export"></i> Export
+        </button>
+        <div class="dropdown-content export-dropdown">
+            <a href="#" onclick="exportRegisteredAccount()">
+                <i class="fas fa-users"></i> Registered Applicants
+            </a>
+            <a href="#" onclick="exportRegisteredAdmin()">
+                <i class="fas fa-user-shield"></i> Registered Admin
+            </a>
+            <a href="#" onclick="exportCSR()">
+                <i class="fas fa-headset"></i> CSR Applicants
+            </a>
+            <a href="#" onclick="exportKasambahay()">
+                <i class="fas fa-house-user"></i> Kasambahay Applicants
+            </a>
+            <a href="#" onclick="exportBackOffice()">
+                <i class="fas fa-chair"></i> Back Office Applicants
+            </a>
+            <a href="#" onclick="exportDataAnalyst()">
+                <i class="fas fa-database"></i> Data Analyst Applicants
+            </a>
+            <a href="#" onclick="exportDataEncoder()">
+                <i class="fas fa-table"></i> Data Encoder Applicants
+            </a>
+            <a href="#" onclick="exportDataEntry()">
+                <i class="fas fa-address-book"></i> Data Entry Applicants
+            </a>
+            <a href="#" onclick="exportOfficeStaff()">
+                <i class="fas fa-building"></i> Office Staff Applicants
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.querySelector(".sidebar");
+            const toggleBtn = document.querySelector(".toggle-btn");
+            const mainContent = document.querySelector(".main-content");
+            const logOutDiv = document.getElementById("logOutDiv");
+            const logPanel = document.querySelector(".log-panel");
+
+            // Update counts from server data
+            updateCounts();
+
+            // Toggle Sidebar
+            function toggleSidebar() {
+                sidebar.classList.toggle("active");
+                mainContent.classList.toggle("active");
+                localStorage.setItem("sidebarState", sidebar.classList.contains("active") ? "open" : "closed");
+            }
+
+            if (localStorage.getItem("sidebarState") === "open") {
+                sidebar.classList.add("active");
+                mainContent.classList.add("active");
+            }
+
+            toggleBtn.addEventListener("click", toggleSidebar);
+
+            // Initially hide the log-panel
+            logPanel.style.display = "none";
+
+            // Toggle log-panel when clicking log-out div
+            logOutDiv.addEventListener("click", function (event) {
+                event.stopPropagation(); // Prevent event bubbling
+                if (logPanel.style.display === "none" || logPanel.style.display === "") {
+                    logPanel.style.display = "block";
+                } else {
+                    logPanel.style.display = "none";
+                }
+            });
+
+            // Close log panel when clicking outside
+            document.addEventListener("click", function(event) {
+                if (!logOutDiv.contains(event.target) && !logPanel.contains(event.target)) {
+                    logPanel.style.display = "none";
+                }
+            });
+        });
+
+        // Function to update counts from server data
+        function updateCounts() {
+            // Get counts from ViewBag (passed from controller)
+            const counts = {
+                registeredApplicants: @(ViewBag.RegisteredApplicantsCount ?? 0),
+                registeredAdmin: @(ViewBag.RegisteredAdminCount ?? 0),
+                csr: @(ViewBag.CsrCount ?? 0),
+                kasambahay: @(ViewBag.KasambahayCount ?? 0),
+                backOffice: @(ViewBag.BackOfficeCount ?? 0),
+                dataAnalyst: @(ViewBag.DataAnalystCount ?? 0),
+                dataEncoder: @(ViewBag.DataEncoderCount ?? 0),
+                dataEntry: @(ViewBag.DataEntryCount ?? 0),
+                officeStaff: @(ViewBag.OfficeStaffCount ?? 0)
+            };
+
+            // Update the count displays with animation
+            animateCount('account-count', counts.registeredApplicants);
+            animateCount('account-count1', counts.registeredAdmin);
+            animateCount('account-count2', counts.csr);
+            animateCount('account-count3', counts.kasambahay);
+            animateCount('account-count4', counts.backOffice);
+            animateCount('account-count5', counts.dataAnalyst);
+            animateCount('account-count6', counts.dataEncoder);
+            animateCount('account-count7', counts.dataEntry);
+            animateCount('account-count8', counts.officeStaff);
+        }
+
+        // Function to animate counting up to the target number
+        function animateCount(elementId, targetCount) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            let currentCount = 0;
+            const increment = targetCount / 50; // Adjust speed by changing denominator
+            const timer = setInterval(() => {
+                currentCount += increment;
+                if (currentCount >= targetCount) {
+                    element.textContent = targetCount;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(currentCount);
+                }
+            }, 30); // Update every 30ms
+        }
+
+        document.addEventListener('click', function(event) {
+            const exportContainer = document.querySelector('.export');
+            const exportBtn = document.querySelector('.export-btn');
+
+            if (!exportContainer.contains(event.target)) {
+                exportContainer.classList.remove('active');
+            }
+        });
+
+        // Prevent closing when clicking inside dropdown
+        document.querySelector('.export-dropdown').addEventListener('click', function(event) {
+            event.stopPropagation();
+        });
+
+        // Enhanced toggle with animation
+        function toggleExportDropdown() {
+            const exportContainer = document.querySelector('.export');
+            const dropdown = document.querySelector('.export-dropdown');
+
+            if (exportContainer.classList.contains('active')) {
+                dropdown.classList.add('closing');
+                setTimeout(() => {
+                    exportContainer.classList.remove('active');
+                    dropdown.classList.remove('closing');
+                }, 200);
+            } else {
+                exportContainer.classList.add('active');
+            }
+        }
+
+        // Enhanced export functions that open modal
+        function exportRegisteredAccount() {
+            openExportModal('registeredapplicants');
+        }
+
+        function exportRegisteredAdmin() {
+            openExportModal('registeredadmin');
+        }
+
+        function exportCSR() {
+            openExportModal('csr');
+        }
+
+        function exportKasambahay() {
+            openExportModal('kasambahay');
+        }
+
+        function exportBackOffice() {
+            openExportModal('backoffice');
+        }
+
+        function exportDataAnalyst() {
+            openExportModal('dataanalyst');
+        }
+
+        function exportDataEncoder() {
+            openExportModal('dataencoder');
+        }
+
+        function exportDataEntry() {
+            openExportModal('dataentry');
+        }
+
+        function exportOfficeStaff() {
+            openExportModal('officestaff');
+        }
+
+        // Function to open export modal
+        function openExportModal(exportType) {
+            // Close the export dropdown
+            const exportContainer = document.querySelector('.export');
+            exportContainer.classList.remove('active');
+
+            // Show loading state
+            showLoadingState();
+
+            // Make AJAX request to get modal content
+            fetch(`/WorkAvenueAdmin/ExportData?type=${exportType}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.text();
+                })
+                .then(html => {
+                    // Create modal container if it doesn't exist
+                    let modalContainer = document.getElementById('modalContainer');
+                    if (!modalContainer) {
+                        modalContainer = document.createElement('div');
+                        modalContainer.id = 'modalContainer';
+                        document.body.appendChild(modalContainer);
+                    }
+
+                    // Insert modal HTML
+                    modalContainer.innerHTML = html;
+
+                    // Initialize Bootstrap modal
+                    const modal = new bootstrap.Modal(document.getElementById('exportModal'));
+
+                    // Set up form submission handler
+                    setupExportFormHandler();
+
+                    // Show modal
+                    modal.show();
+
+                    // Clean up when modal is hidden
+                    document.getElementById('exportModal').addEventListener('hidden.bs.modal', function() {
+                        modalContainer.innerHTML = '';
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading export modal:', error);
+                    showNotification('Error loading export options. Please try again.', 'error');
+                })
+                .finally(() => {
+                    hideLoadingState();
+                });
+        }
+
+        // Setup export form submission - SIMPLIFIED VERSION
+        function setupExportFormHandler() {
+            const form = document.getElementById('exportForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    const formData = new FormData(form);
+                    const startDate = formData.get('startDate');
+                    const endDate = formData.get('endDate');
+
+                    // Validate date range
+                    if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+                        e.preventDefault();
+                        showNotification('Start date cannot be after end date.', 'error');
+                        return;
+                    }
+
+                    // Show loading state on submit button
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Exporting...';
+                    submitBtn.disabled = true;
+
+                    // Show notification
+                    showNotification('Export started! The file will download shortly.', 'info');
+
+                    // Reset button after a delay (the form will submit normally)
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+
+                        // Close modal after successful export
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('exportModal'));
+                        if (modal) {
+                            modal.hide();
+                        }
+
+                        showNotification('Export completed successfully!', 'success');
+                    }, 2000);
+                });
+            }
+        }
+
+        // Loading state functions
+        function showLoadingState() {
+            // Create loading overlay if it doesn't exist
+            let loadingOverlay = document.getElementById('loadingOverlay');
+            if (!loadingOverlay) {
+                loadingOverlay = document.createElement('div');
+                loadingOverlay.id = 'loadingOverlay';
+                loadingOverlay.innerHTML = `
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Loading...</p>
+                    </div>
+                `;
+                loadingOverlay.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.5);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 9999;
+                    color: white;
+                `;
+                document.body.appendChild(loadingOverlay);
+            }
+            loadingOverlay.style.display = 'flex';
+        }
+
+        function hideLoadingState() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            if (loadingOverlay) {
+                loadingOverlay.style.display = 'none';
+            }
+        }
+
+        // Notification function
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas ${getNotificationIcon(type)}"></i>
+                    <span>${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+
+            // Style notification
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 10000;
+                min-width: 300px;
+                max-width: 500px;
+                padding: 15px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                animation: slideIn 0.3s ease-out;
+                background: ${getNotificationColor(type)};
+                color: white;
+            `;
+
+            // Add animation keyframes if not exist
+            if (!document.querySelector('#notificationStyles')) {
+                const styles = document.createElement('style');
+                styles.id = 'notificationStyles';
+                styles.textContent = `
+        @@keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    .notification-content {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                    }
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        color: white;
+                        cursor: pointer;
+                        margin-left: auto;
+                        padding: 5px;
+                        border-radius: 3px;
+                    }
+                    .notification-close:hover {
+                        background: rgba(255, 255, 255, 0.2);
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        function getNotificationIcon(type) {
+            switch (type) {
+                case 'success': return 'fa-check-circle';
+                case 'error': return 'fa-exclamation-circle';
+                case 'warning': return 'fa-exclamation-triangle';
+                default: return 'fa-info-circle';
+            }
+        }
+
+        function getNotificationColor(type) {
+            switch (type) {
+                case 'success': return '#28a745';
+                case 'error': return '#dc3545';
+                case 'warning': return '#ffc107';
+                default: return '#17a2b8';
+            }
+        }    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

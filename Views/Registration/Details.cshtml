@@ -1,0 +1,59 @@
+﻿@model Work_Avenue.Models.Registration
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details of the applicant</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            First Name:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FirstName)
+        </dd>
+        <dt class = "col-sm-2">
+            Last Name:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.LastName)
+        </dd>
+        <dt class = "col-sm-2">
+            Barangay:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Barangay)
+        </dd>
+        <dt class = "col-sm-2">
+            Municipality:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Municipality)
+        </dd>
+        <dt class = "col-sm-2">
+            Province:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Province)
+        </dd>
+        <dt class = "col-sm-2">
+            Email:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Email)
+        </dd>
+        <dt class = "col-sm-2">
+            Phone Number:
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.PhoneNumber)
+        </dd>
+    </dl>
+</div>
+<div>
+    @* <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> | *@
+    <a asp-controller="WorkAvenueAdmin" asp-action="Dashboard">Back to Home</a>
+</div>

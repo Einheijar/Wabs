@@ -1,0 +1,403 @@
+﻿@model Work_Avenue.Models.Admin
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: rgb(77,0,0);
+            background: linear-gradient(0deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 5%, rgba(255,0,0,1) 100%);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            opacity: 0;
+            animation: fadeIn .75s ease-in-out;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .register-container {
+            border-radius: 25px;
+            display: flex;
+            width: 900px;
+            height: 620px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .sideimage {
+            background: url('../img/register-container.png') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            width: 50%;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 450px;
+            color: white;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Expanded form when input is focused */
+        .form-expanded {
+            width: 550px;
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            width: 360px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            transition: 0.5s;
+        }
+
+        .input-group1 {
+            display: flex;
+            flex-direction: column;
+            width: 165px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            margin-left: 45px;
+        }
+
+        .input-group2 {
+            display: flex;
+            flex-direction: column;
+            width: 165px;
+            height: 60px;
+            margin-bottom: 10px;
+            position: relative;
+            margin-right: 50px;
+        }
+
+        label {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            border-radius: 5px;
+            height: 40px;
+            padding: 10px;
+            outline: none;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: 0.5s;
+        }
+
+            input:focus {
+                border: solid 3px #ffcc00;
+            }
+
+        #firstName, #lastName {
+            width: 150px;
+        }
+
+            #lastName:focus {
+                width: 170px;
+            }
+
+            #firstName:focus {
+                width: 170px;
+            }
+
+        .password-toggle-icon {
+            position: absolute;
+            top: 70%;
+            right: 10px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+            .password-toggle-icon i {
+                font-size: 18px;
+                color: #555;
+                transition: color 0.3s ease-in-out;
+            }
+
+                .password-toggle-icon i:hover {
+                    color: #000;
+                }
+
+        button {
+            margin-top: 10px;
+            width: 150px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            color: white;
+            background-color: #f1c100;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+            button:hover {
+                background: none;
+                color: white;
+            }
+
+        .extra-buttons {
+            margin-top: 10px;
+        }
+
+            .extra-buttons a {
+                text-decoration: none;
+                color: #ffcc00;
+                font-size: 16px;
+                transition: 0.3s;
+            }
+
+                .extra-buttons a:hover {
+                    text-decoration: underline;
+                }
+
+        img {
+            z-index: -1;
+        }
+
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -500px;
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -500px;
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        img {
+            position: fixed;
+            width: 1600px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .right {
+            animation-name: right;
+            animation-duration: 3s;
+        }
+
+        .left {
+            animation-name: left;
+            animation-duration: 3s;
+        }
+
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            font-size: 14px;
+            color: #ffcc00;
+            text-decoration: none;
+            padding: 9px;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.5);
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            transition: 0.3s ease;
+            right: 40px;
+        }
+
+            .back-button:hover {
+                background-color: rgba(255, 255, 255, 0.3);
+            }
+
+            .back-button i {
+                margin-right: 2px;
+            }
+
+        .admin-button {
+            position: relative;
+            top: 45px; /* Adjust as needed */
+            left: 50%; /* Center horizontally */
+            transform: translateX(-0.999%); /* Center the button */
+            padding: 9px 15px;
+            background-color: #f1c100;
+            color: white;
+            border: none;
+            border-radius: none;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s;
+        }
+
+            .admin-button:hover {
+                background-color: #d1a800; /* Darker shade on hover */
+            }
+    </style>
+</head>
+<body>
+    <img class="left" src="~/img/logbgleft.png">
+    <img class="right" src="~/img/logbgright.png">
+    <div class="register-container">
+        <div class="sideimage"></div>
+
+        <form asp-controller="Admin" asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <button class="back-button" onclick="window.history.back(); return false;">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <a class="dropdown-button fas fa-user-circle fa-5x"></a>
+            <h2>Admin Registration</h2>
+
+            <div class="input-row">
+                <div class="input-group1">
+                    <label for="firstName">First Name</label>
+                    <input asp-for="FirstName" class="form-control" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="input-group2">
+                    <label for="lastName">Last Name</label>
+                    <input asp-for="LastName" class="form-control" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input asp-for="Password" class="form-control" />
+                <span class="password-toggle-icon" onclick="togglePasswordVisibility('password', this)"><i class="fas fa-eye-slash"></i></span>
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                <span class="password-toggle-icon" onclick="togglePasswordVisibility('confirmPassword', this)"><i class="fas fa-eye-slash"></i></span>
+            </div>
+
+            <button type="submit">Register</button>
+
+            <!--<div class="extra-buttons">
+                <a href="login .html">Already have an account? Login</a>
+            </div>-->
+        </form>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Fade in effect on page load
+            document.body.style.opacity = "0";
+            setTimeout(() => {
+                document.body.style.transition = "opacity 1s ease-in";
+                document.body.style.opacity = "1";
+            }, 100);
+
+            const form = document.querySelector("form");
+            const inputs = document.querySelectorAll("input");
+            const passwordFields = document.querySelectorAll("#password, #confirmPassword");
+            const passwordIcons = document.querySelectorAll(".password-toggle-icon i");
+
+            // Expand form when input is focused
+            inputs.forEach(input => {
+                input.addEventListener("focus", () => {
+                    form.classList.add("form-expanded");
+                });
+
+                input.addEventListener("blur", () => {
+                    form.classList.remove("form-expanded");
+                });
+            });
+
+            // Toggle password visibility
+            document.querySelectorAll(".password-toggle-icon").forEach(iconContainer => {
+                iconContainer.addEventListener("click", function () {
+                    const inputField = this.previousElementSibling;
+                    const iconElement = this.querySelector("i");
+
+                    if (inputField.type === "password") {
+                        inputField.type = "text";
+                        iconElement.classList.remove("fa-eye-slash");
+                        iconElement.classList.add("fa-eye");
+                    } else {
+                        inputField.type = "password";
+                        iconElement.classList.remove("fa-eye");
+                        iconElement.classList.add("fa-eye-slash");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

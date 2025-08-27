@@ -1,0 +1,67 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="~/css/contact-styles.css">
+</head>
+<body>
+    <header>
+        <img class="logo" src="~/img/Logo.png">
+        <img class="bg1" src="~/img/contact-bg1.png">
+        <img class="bg2" src="~/img/contact-bg2.png">
+        <img class="bg3" src="~/img/contact-bg4.png">
+        <nav>
+            <ul>
+                <li><a asp-action="Index">Home</a></li>
+                <li><a asp-action="About">About</a></li>
+                <li><a asp-action="Contact" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+           document.addEventListener("DOMContentLoaded", function () {
+            // Select navigation links
+            const navLinks = document.querySelectorAll("nav ul li a");
+
+            // Add click event listener to Home and About links
+            navLinks.forEach(link => {
+                if (link.getAttribute("href") === "index.html" || link.getAttribute("href") === "about.html") {
+                    link.addEventListener("click", function (event) {
+                        event.preventDefault(); // Prevent immediate navigation
+                        const targetUrl = this.href; // Store the target URL
+
+                        // Apply fade-out animation
+                        document.body.style.animation = "fadeOut 0.5s forwards";
+
+                        setTimeout(() => {
+                            window.location.href = targetUrl; // Redirect after animation
+                        }, 500);
+                    });
+                }
+            });
+
+            // Header scroll effect
+            let header = document.querySelector("header");
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 50) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            });
+        });
+
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

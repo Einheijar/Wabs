@@ -1,0 +1,96 @@
+﻿@* Create this as Views/Shared/_ExportModal.cshtml *@
+<div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exportModalLabel">Export @ViewBag.TypeDisplayName</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="exportForm" method="post" asp-action="ExportToExcel" target="_blank">
+                <div class="modal-body">
+                    <input type="hidden" name="type" value="@ViewBag.ExportType" />
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="startDate" class="form-label">Start Date (Optional)</label>
+                            <input type="date" class="form-control" id="startDate" name="startDate">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="endDate" class="form-label">End Date (Optional)</label>
+                            <input type="date" class="form-control" id="endDate" name="endDate">
+                        </div>
+                    </div>
+                    <div class="alert alert-info" role="alert">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> Leave dates empty to export all records. The export will include all @ViewBag.TypeDisplayName data based on registration date.
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Export Format</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="format" id="formatExcel" value="excel" checked>
+                            <label class="form-check-label" for="formatExcel">
+                                <i class="fas fa-file-excel text-success"></i> Excel (.xlsx)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .modal-content {
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #ffcc00, #ff9900);
+        color: white;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .btn-close {
+        filter: invert(1);
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        transition: border-color 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 0 0.2rem rgba(255, 204, 0, 0.25);
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #ffcc00, #ff9900);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ff9900, #ffcc00);
+            transform: translateY(-1px);
+        }
+
+    .alert-info {
+        border-radius: 8px;
+        border-left: 4px solid #0dcaf0;
+    }
+
+    .form-check-input:checked {
+        background-color: #ffcc00;
+        border-color: #ffcc00;
+    }
+</style>

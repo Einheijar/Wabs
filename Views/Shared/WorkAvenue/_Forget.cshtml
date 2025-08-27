@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Work_Avenue</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        body {
+            background: rgb(77,0,0);
+            background: linear-gradient(0deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 5%, rgba(255,0,0,1) 100%);
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            animation: fadeIn .75s ease-in-out;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .login-container {
+            border-radius: 25px;
+            display: flex;
+            width: 900px;
+            height: 450px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .sideimage {
+            background: url('@Url.Content("~/img/login-container.png")') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            width: 50%;
+            border-radius: 25px 0 0 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 450px;
+            color: white;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Expanded form when input is focused */
+        .form-expanded {
+            width: 550px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 20px;
+            position: relative;
+        }
+
+        input {
+            border-radius: 5px;
+            height: 40px;
+            width: 300px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 10px;
+            transition: 0.5s;
+        }
+
+            input:focus {
+                width: 330px;
+                border: solid 3px #ffcc00;
+            }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 16px;
+            position: relative;
+        }
+
+            .checkbox-container input {
+                width: 14px;
+                height: 14px;
+                margin-right: 5px;
+                cursor: pointer;
+            }
+
+        button {
+            margin-top: 10px;
+            width: 120px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            color: white;
+            transition: 0.3s;
+            background-color: #f1c100;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+        }
+
+            button:hover {
+                background: none;
+                color: white;
+            }
+
+        #password, #email {
+            height: 20px;
+            margin-top: 10px;
+        }
+
+        .extra-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+
+            .extra-buttons a {
+                text-decoration: none;
+                color: #ffcc00;
+                font-size: 16px;
+                transition: 0.3s;
+                margin-top: 20px;
+            }
+
+                .extra-buttons a:hover {
+                    text-decoration: underline;
+                }
+
+        .password-toggle-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+            .password-toggle-icon i {
+                font-size: 18px;
+                color: #333;
+                transition: color 0.3s ease-in-out;
+            }
+
+                .password-toggle-icon i:hover {
+                    color: #000;
+                }
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        img {
+            position: fixed;
+            width: 1600px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .right {
+            animation-name: right;
+            animation-duration: 3s;
+        }
+
+        .left {
+            animation-name: left;
+            animation-duration: 3s;
+        }
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <img class="left" src="~/img/logbgleft.png">
+    <img class="right" src="~/img/logbgright.png">
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.querySelector("form");
+            const inputs = document.querySelectorAll("input");
+            const passwordField = document.getElementById("password");
+            const togglePassword = document.querySelector(".password-toggle-icon i");
+            const loginLink = document.querySelector(".extra-buttons a"); // Select "Click Here" link
+
+            // Expand form when input is focused
+            inputs.forEach(input => {
+                input.addEventListener("focus", () => {
+                    form.classList.add("form-expanded");
+                });
+
+                input.addEventListener("blur", () => {
+                    form.classList.remove("form-expanded");
+                });
+            });
+
+            // Toggle password visibility
+            if (togglePassword && passwordField) {
+                togglePassword.addEventListener("click", function () {
+                    if (passwordField.type === "password") {
+                        passwordField.type = "text";
+                        togglePassword.classList.remove("fa-eye-slash");
+                        togglePassword.classList.add("fa-eye");
+                    } else {
+                        passwordField.type = "password";
+                        togglePassword.classList.remove("fa-eye");
+                        togglePassword.classList.add("fa-eye-slash");
+                    }
+                });
+            }
+
+            // Fade-out effect when clicking "Click Here"
+            if (loginLink) {
+                loginLink.addEventListener("click", function (event) {
+                    event.preventDefault(); // Prevent immediate navigation
+
+                    document.body.style.transition = "opacity 0.75s ease-out";
+                    document.body.style.opacity = "0";
+
+                    setTimeout(() => {
+                        window.location.href = this.href; // Redirect after animation
+                    }, 750);
+                });
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,399 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            min-width: 300px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .alert-error {
+            background-color: rgba(255, 238, 238, 0.95);
+            border: 1px solid #ffcccc;
+            color: #cc3333;
+            backdrop-filter: blur(5px);
+        }
+
+        .alert-icon {
+            font-size: 18px;
+        }
+
+        .alert-message {
+            flex: 1;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .alert-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #cc3333;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+
+            .alert-close:hover {
+                background-color: rgba(204, 51, 51, 0.1);
+            }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translate(-50%, -20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        }
+
+        .alert.fade-out {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+
+        @@keyframes fadeOut {
+            to
+
+        {
+            opacity: 0;
+            transform: translate(-50%, -20px);
+        }
+
+        }
+
+        /* Ensure alert appears above the red gradient background */
+        .alert {
+            background-color: rgba(255, 238, 238, 0.98) !important;
+            border: 2px solid #ffcccc !important;
+        }
+
+        body {
+            background: rgb(77,0,0);
+            background: linear-gradient(0deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 5%, rgba(255,0,0,1) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            animation: fadeIn .75s ease-in-out;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h2 {
+            font-size: 45px;
+            margin-bottom: 15px;
+            margin-top: -20px;
+        }
+
+
+        .login-container {
+            border-radius: 25px;
+            display: flex;
+            width: 900px;
+            height: 450px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .sideimage {
+            background: url('@Url.Content("~/img/login-container.png")') no-repeat center center;
+            background-size: cover;
+            height: 100%;
+            width: 50%;
+            border-radius: 25px 0 0 25px;
+        }
+
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 450px;
+            color: white;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Expanded form when input is focused */
+        .form-expanded {
+            width: 550px;
+        }
+
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 20px;
+            position: relative;
+        }
+
+        input {
+            border-radius: 5px;
+            height: 40px;
+            width: 300px;
+            padding: 10px;
+            outline: none;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            transition: 0.5s;
+        }
+
+            input:focus {
+                width: 350px;
+                border: solid 3px #ffcc00;
+            }
+
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 16px;
+            position: relative;
+        }
+
+            .checkbox-container input {
+                width: 14px;
+                height: 14px;
+                margin-right: 5px;
+                cursor: pointer;
+            }
+
+        button {
+            margin-top: 10px;
+            width: 120px;
+            height: 40px;
+            cursor: pointer;
+            border-radius: 20px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            color: white;
+            transition: 0.3s;
+            background-color: #f1c100;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+        }
+
+            button:hover {
+                background: none;
+                color: white;
+            }
+
+        #password, #email {
+            height: 20px;
+            margin-top: 10px;
+        }
+
+        .extra-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+
+            .extra-buttons a {
+                text-decoration: none;
+                color: #ffcc00;
+                font-size: 16px;
+                transition: 0.3s;
+                margin-top: 20px;
+            }
+
+                .extra-buttons a:hover {
+                    text-decoration: underline;
+                }
+
+        .password-toggle-icon {
+            position: absolute;
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+            cursor: pointer;
+            margin-top: 16px;
+        }
+
+            .password-toggle-icon i {
+                font-size: 18px;
+                color: #333;
+                transition: color 0.3s ease-in-out;
+            }
+
+                .password-toggle-icon i:hover {
+                    color: #000;
+                }
+
+
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        img {
+            position: fixed;
+            width: 1600px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .right {
+            animation-name: right;
+            animation-duration: 3s;
+        }
+
+        .left {
+            animation-name: left;
+            animation-duration: 3s;
+        }
+
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        .home-button {
+            margin-right: 250px;
+            background: none; /* Make button transparent */
+            border: none; /* Remove border */
+            box-shadow: none;
+            color: white; /* Ensure icon remains visible */
+            height: 40px;
+            width: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.5s;
+            margin-right: 350px;
+        }
+
+            .home-button:hover {
+                color: #ffcc00;
+            }
+    </style>
+</head>
+<body>
+    <img class="left" src="~/img/logbgleft.png">
+    <img class="right" src="~/img/logbgright.png">
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+                const form = document.querySelector("form");
+        const inputs = document.querySelectorAll("input");
+        const passwordField = document.getElementById("password");
+        const togglePassword = document.querySelector(".password-toggle-icon i");
+        const registerLink = document.querySelector('a[href="register.html"]');
+        const forgotLink = document.querySelector('a[href="forgot.html"]');
+
+        // Expand form when input is focused
+        inputs.forEach(input => {
+            input.addEventListener("focus", () => {
+                form.classList.add("form-expanded");
+            });
+
+            input.addEventListener("blur", () => {
+                form.classList.remove("form-expanded");
+            });
+        });
+
+        // Toggle password visibility
+        togglePassword.addEventListener("click", function () {
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                togglePassword.classList.remove("fa-eye-slash");
+                togglePassword.classList.add("fa-eye");
+            } else {
+                passwordField.type = "password";
+                togglePassword.classList.remove("fa-eye");
+                togglePassword.classList.add("fa-eye-slash");
+            }
+        });
+
+        function redirectToHome() {
+            document.body.style.animation = "fadeOut 0.5s forwards"; // Apply fade-out animation
+
+            setTimeout(() => {
+                window.location.href = '@Url.Action("Index", "WorkAvenue")'; // Redirect after animation
+            }, 750);
+
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,82 @@
+﻿@model Work_Avenue.Models.Registration
+
+@{
+    ViewData["Title"] = "Work Avenue";
+    Layout = "~/Views/Shared/WorkAvenue/_Register.cshtml";
+}
+
+<div class="register-container">
+    <div class="sideimage"></div>
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <h2>Register</h2>
+
+        <div class="input-row">
+            <div class="input-group1">
+                <label asp-for="FirstName" class="control-label">First Name</label>
+                <input asp-for="FirstName" id="firstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="input-group2">
+                <label asp-for="LastName" class="control-label">Last Name</label>
+                <input asp-for="LastName" id="lastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="Email" class="control-label">Email</label>
+            <input asp-for="Email" id="email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="input-group">
+            <label asp-for="PhoneNumber" class="control-label">Phone Number</label>
+            <input asp-for="PhoneNumber" id="phone" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+            <div class="input-group">
+                <label asp-for="Barangay" class="control-label">Barangay</label>
+                <input asp-for="Barangay" id="address"class="form-control" />
+                <span asp-validation-for="Barangay" class="text-danger"></span>
+            </div>
+            <div class="input-group">
+                <label asp-for="Municipality" class="control-label">Municipality</label>
+                <input asp-for="Municipality" id="address"class="form-control" />
+                <span asp-validation-for="Municipality" class="text-danger"></span>
+            </div>
+            <div class="input-group">
+                <label asp-for="Province" class="control-label">Province</label>
+                <input asp-for="Province" id="address"class="form-control" />
+                <span asp-validation-for="Province" class="text-danger"></span>
+            </div>
+            
+            <div class="input-group">
+                <label asp-for="Password" class="control-label">Password</label>
+                <input asp-for="Password" id="password" class="form-control" />
+            <span class="text-danger password-toggle-icon" onclick="togglePasswordVisibility('password', this)">
+                <i class="fas fa-eye-slash"></i>
+            </span>
+            </div>
+            <div class="input-group">
+                <label asp-for="ConfirmPassword" class="control-label">Confirm Passsword</label>
+                <input asp-for="ConfirmPassword" id="confirmPassword"class="form-control" type="password" />
+                <span class="text-danger password-toggle-icon" onclick="togglePasswordVisibility('confirmPassword', this)">
+                    <i class="fas fa-eye-slash"></i>
+                    </span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary button" />
+            </div>
+
+            <div class="extra-buttons">
+                <a asp-controller="WorkAvenue" asp-action="Login">Already have an account? Login</a>
+            </div>
+        </form>
+    </div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

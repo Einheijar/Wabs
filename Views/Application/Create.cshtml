@@ -1,0 +1,183 @@
+﻿@model Work_Avenue.Models.Application
+
+@{
+    ViewData["Title"] = "Work Avenue";
+    Layout = "~/Views/Shared/Applicant/_Application.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <h2>Job Application Form</h2>
+
+            <div class="row-for-name">
+                <div class="form-group">
+                    <p class="name">Name<span>*</span></p>
+                    <input asp-for="FirstName" class="form-control" placeholder="First Name" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input asp-for="LastName" id="lastname" class="form-control" placeholder="Last Name" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row-for-name">
+                <div class="form-group">
+                    <p class="email">Email Address<span>*</span></p>
+                    <input asp-for="EmailAddress" class="form-control" />
+                    <span asp-validation-for="EmailAddress" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <p class="contact">Contact Number<span>*</span></p>
+                    <input asp-for="ContactNumber" class="form-control" />
+                    <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="age-container">
+                <div class="form-group">
+                    <p class="age">Age<span>*</span></p>
+                    <input asp-for="Age" class="form-control" id="age" />
+                    <span asp-validation-for="Age" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row-for-job">
+
+                <div class="form-group">
+                    <p class="jl">Job Location<span>*</span></p>
+                    <div class="select-wrapper">
+                        <select asp-for="JobLocation" class="form-control" id="jobLocation">
+                            <option value="">-- Select Job Location --</option>
+                            <option value="Cebu">Cebu</option>
+                            <option value="CDO">CDO</option>
+                            <option value="Davao">Davao</option>
+                            <option value="Roxas">Roxas</option>
+                            <option value="Laoag">Laoag</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                    <span asp-validation-for="JobLocation" class="text-danger"></span>
+                </div>
+                                <div class="form-group">
+                    <p class="jp">Job Position<span>*</span></p>
+                    <div class="select-wrapper">
+                        <select asp-for="JobPosition" class="form-control" id="jobPosition">
+                            <option value="">-- Select Job Position --</option>
+                            <option value="CSR">CSR</option>
+                            <option value="Kasambahay">Kasambahay</option>
+                            <option value="Back Office">Back Office</option>
+                            <option value="Office Staff">Office Staff</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                            <option value="Data Encoder">Data Encoder</option>
+                            <option value="Data Entry">Data Entry</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                    <span asp-validation-for="JobPosition" class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="row-for-interview">
+                <div class="form-group">
+                    <p class="pid">Preferred Interview Date<span>*</span></p>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="bi bi-calendar3"></i></span>
+                        </div>
+                        <input asp-for="PreferredInterviewDate" class="form-control" id="interviewDatePicker" />
+                    </div>
+                    <span asp-validation-for="PreferredInterviewDate" class="text-danger">The Preferred Interview Date field is required.</span>
+                </div>
+
+                <div class="form-group">
+                    <p class="pit">Preferred Interview Time<span>*</span></p>
+                    <div class="icon-input-wrapper">
+                        <i class="bi bi-clock"></i>
+                        <select asp-for="PreferredInterviewTime" class="form-control">
+                            <option value="">-- Select Interview Time --</option>
+                            <option value="08:00:00">8:00 AM</option>
+                            <option value="09:00:00">9:00 AM</option>
+                            <option value="10:00:00">10:00 AM</option>
+                            <option value="11:00:00">11:00 AM</option>
+                            <option value="13:00:00">1:00 PM</option>
+                            <option value="14:00:00">2:00 PM</option>
+                        </select>
+                    </div>
+                    <span asp-validation-for="PreferredInterviewTime" class="text-danger">The Preferred Interview Time field is required.</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <p class="letter">Cover Letter</p>
+                <textarea asp-for="CoverLetter" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="CoverLetter" class="text-danger"></span>
+            </div>
+
+            <div class="row-for-files">
+                <div class="form-group">
+                    <p class="resumer">Resume<span>*</span></p>
+                    <input asp-for="Resume" class="form-control bi-cloud-upload-fill" id="file" type="file" accept=".pdf,.doc,.docx" required />
+                    <span asp-validation-for="Resume" class="text-danger"></span>
+                    <small class="text-muted">Accepted file formats: PDF, DOC, DOCX</small>
+                </div>
+                <div class="form-group">
+                    <p class="add">Additional Documents</p>
+                    <input asp-for="AdditionalDocuments" id="file" class="form-control bi-cloud-upload-fill" type="file" accept=".pdf,.doc,.docx,.zip" />
+                    <span asp-validation-for="AdditionalDocuments" class="text-danger"></span>
+                    <small class="text-muted">Accepted file formats: PDF, DOC, DOCX, ZIP</small>
+                </div>
+            </div>
+
+            <div class="form-group mt-3 button">
+                <input type="submit" value="Create" class="btn btn-primary" id="btn" />
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const jobLocation = document.getElementById('jobLocation');
+            const jobPosition = document.getElementById('jobPosition');
+
+            const allOptions = Array.from(jobPosition.options).map(opt => ({
+                value: opt.value,
+                text: opt.text
+            }));
+
+            function updateJobPositions() {
+                const location = jobLocation.value;
+                jobPosition.innerHTML = ''; // Clear current options
+
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.text = '-- Select Job Position --';
+                jobPosition.appendChild(defaultOption);
+
+                const filtered = location === 'Cebu'
+                    ? allOptions.filter(opt => opt.value !== '')
+                    : allOptions.filter(opt => opt.value === 'CSR');
+
+                filtered.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt.value;
+                    option.text = opt.text;
+                    jobPosition.appendChild(option);
+                });
+            }
+
+            jobLocation.addEventListener('change', updateJobPositions);
+            updateJobPositions(); // Trigger on page load in case form is pre-filled
+        });
+    </script>
+}

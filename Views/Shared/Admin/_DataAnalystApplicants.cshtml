@@ -1,0 +1,603 @@
+﻿@model IEnumerable<Work_Avenue.Models.Application>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analyst</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body.fade-out {
+            opacity: 0;
+        }
+
+        body {
+            display: flex;
+            background: #ecf0f1;
+            transition: opacity 0.5s ease-in-out;
+            background: url('@Url.Content("~/img/adminbg.png")');
+            background-size: cover;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            padding-top: 20px;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            color: white;
+            transition: left 0.3s ease-in-out;
+            padding: 20px 10px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+        }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .sidebar h2 {
+                text-align: center;
+                color: #ffcc00;
+                padding: 20px;
+            }
+
+            .sidebar ul {
+                list-style: none;
+            }
+
+                .sidebar ul li {
+                    padding: 15px 20px;
+                    display: flex;
+                    align-items: center;
+                    transition: 0.3s;
+                    cursor: pointer;
+                    color: white;
+                }
+
+                    .sidebar ul li:hover {
+                        box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                        border-radius: 10px;
+                        margin: 2px;
+                    }
+
+            .sidebar.active + .toggle-btn {
+                left: 260px;
+            }
+
+        .toggle-btn {
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            border-radius: 5px;
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            background: #ffcc00;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            transition: left 0.3s ease-in-out;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: 0;
+            padding: 55px;
+            transition: margin-left 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: calc(100% - 250px);
+        }
+
+        .sidebar.active ~ .main-content {
+            margin-left: 250px;
+        }
+
+        .data {
+            width: 80%; /* Adjust width as needed */
+            margin: 20px auto; /* Center horizontally with auto margins */
+            display: flex; /* Use flexbox */
+            flex-direction: column; /* Stack children vertically */
+            align-items: center; /* Center children horizontally */
+        }
+
+        h2 {
+            text-align: center; /* Center the heading */
+            margin-bottom: 10px; /* Space below the heading */
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+            width: 80%; /* Match the width of the table */
+        }
+
+            .search-container input {
+                padding: 8px;
+                width: 250px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+            }
+
+        .user-limit-dropdown {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .table-container {
+            width: 80%; /* Match the width of the data section */
+            overflow-x: auto; /* Enable horizontal scrolling */
+            margin-top: 20px; /* Space above the table */
+        }
+
+        table {
+            width: 100%; /* Full width of the container */
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #a93226;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ddd;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .total-count {
+            margin-top: 20px;
+            text-align: left;
+            width: 80%; /* Match the width of the table */
+            display: flex;
+            justify-content: space-between; /* Aligns total count and pagination */
+            align-items: center; /* Center vertically */
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center; /* Center vertically */
+            gap: 10px; /* Space between buttons and page number */
+        }
+
+            .pagination button {
+                padding: 8px 12px;
+                border: none;
+                background-color: #a93226;
+                color: white;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+
+                .pagination button:disabled {
+                    background-color: gray;
+                    cursor: not-allowed;
+                }
+
+        .page-number {
+            font-size: 16px;
+            position: relative;
+            text-align: left;
+        }
+
+        .profile-log {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+        }
+
+        .log-out {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            cursor: pointer;
+            z-index: 1100;
+            transition: background 0.3s ease-in-out, opacity 0.5s ease-in-out;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            animation: 0.5ms;
+        }
+
+        .log-panel {
+            display: none;
+            position: fixed;
+            top: 110px;
+            right: 45px;
+            width: 200px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1200;
+            transition: all 0.5s ease;
+            text-align: center;
+            margin-top: 5px;
+            margin-left: 25px;
+        }
+
+            .log-panel.active {
+                display: block;
+            }
+
+            .log-panel ul {
+                list-style: none;
+                padding: 0;
+            }
+
+                .log-panel ul li {
+                    margin: 20px 0;
+                    font-size: 17px;
+                    padding: 2px;
+                }
+
+                    .log-panel ul li a {
+                        color: #fff;
+                        text-decoration: none;
+                        transition: color 0.3s ease;
+                    }
+
+                        .log-panel ul li a:hover {
+                            color: #ffcc00;
+                        }
+    </style>
+
+</head>
+<body>
+    <div class="log-out" id="logOutDiv">
+        <img src="~/img/profile-log.png" alt="Profile" class="profile-log">
+        <a style="text-decoration: none; color: white;">
+            Welcome @(ViewBag.CurrentUserName ?? "No User Found")
+        </a>
+    </div>
+
+    <!-- Log Panel with Profile Integration -->
+    <div class="log-panel">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <ul>
+                <li><a asp-controller="WorkAvenueAdmin" asp-action="Profile">Profile</a></li>
+                <li>
+                    <form method="post" asp-controller="AdminLogin" asp-action="Logout" style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" style="background: none; border: none; color: white; font-size: 17px; cursor: pointer; padding: 0; text-decoration: none;">
+                            Logout
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        }
+        else
+        {
+            <ul>
+                <li><a href="/WorkAvenue/Login">Login</a></li>
+                <li><a href="/WorkAvenue/Register">Register</a></li>
+            </ul>
+        }
+    </div>
+    <div class="sidebar">
+        <h2 class="fas fa-user">Admin Dashboard</h2>
+        <ul>
+            <li class="home-button"><a asp-action="Dashboard" style="color: white; text-decoration: none;"><i class="fas fa-home"></i> Home</a></li>
+            <li><a asp-action="RegisteredApplicants" style="color: white; text-decoration: none;"><i class="fas fa-users"></i> Registered Applicants</a></li>
+            <li><a asp-action="RegisteredAdmin" style="color: white; text-decoration: none;"><i class="ri ri-account-circle-fill"></i> Admin Registered</a></li>
+            <li><a asp-action="CsrApplicants" style="color: white; text-decoration: none;"><i class="fas fa-headset"></i> CSR Applicants</a></li>
+            <li><a asp-action="KasambahayApplicants" style="color: white; text-decoration: none;"><i class="fas fa-house-user"></i> Kasambahay Applicants</a></li>
+            <li><a asp-action="BackofficeApplicants" style="color: white; text-decoration: none;"><i class="fas fa-chair"></i> BackOffice Applicants</a></li>
+            <li><a asp-action="DataAnalystApplicants" style="color: white; text-decoration: none;"><i class="fas fa-database"></i> Data Analyst Applicants</a></li>
+            <li><a asp-action="DataEncoderApplicants" style="color: white; text-decoration: none;"><i class="fas fa-table"></i> Data Encoder Applicants</a></li>
+            <li><a asp-action="DataEntryApplicants" style="color: white; text-decoration: none;"><i class="fas fa-address-book"></i> Data Entry Applicants</a></li>
+            <li><a asp-action="OfficeStaffApplicants" style="color: white; text-decoration: none;"><i class="ri ri-home-office-fill"></i> Office Staff Applicants</a></li>
+            <li><a asp-action="RegisterAdmin" style="color: white; text-decoration: none;"><i class="fas fa-pencil-alt"></i> Add New Admin </a></li>
+        </ul>
+    </div>
+    <button class="toggle-btn">☰</button>
+    <div class="main-content">
+        <div class="data">
+            <h2>Data Analyst Applicants</h2>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search applicants...">
+                <select class="user-limit-dropdown" id="userLimit">
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="40">40</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                First&nbspName
+                            </th>
+                            <th>
+                                Last&nbspName
+                            </th>
+                            <th>
+                                Email&nbspAddress
+                            </th>
+                            <th>
+                                Contact&nbspNumber
+                            </th>
+                            <th>
+                                Age
+                            </th>
+                            @* <th>
+                                    Job Position
+                                </th> *@
+                            <th>
+                                Job&nbspLocation
+                            </th>
+                            <th>
+                                Prefered&nbspInterview&nbspDate
+                            </th>
+                            <th>
+                                Prefered&nbspInterview&nbspTime
+                            </th>
+                            @* <th>
+                                Cover&nbspLetter
+                                </th> *@
+                            @*<th>
+                @Html.DisplayNameFor(model => model.ResumePath)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AdditionalDocumentsPath)
+            </th>*@
+                            <th>
+                                Date&nbspApplied
+                            </th>
+                            @* <th>
+                                    Edit
+                                </th> *@
+                            <th>
+                                Details
+                            </th>
+                            @* <th>
+                                    Delete
+                                </th> *@
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.FirstName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.LastName)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.EmailAddress)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.ContactNumber)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Age)
+                                </td>
+                                @* <td>
+                                        @Html.DisplayFor(modelItem => item.JobPosition)
+                                    </td> *@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.JobLocation)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PreferredInterviewDate)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PreferredInterviewTime)
+                                </td>
+                                @* <td>
+                                        @Html.DisplayFor(modelItem => item.CoverLetter)
+                                    </td> *@
+                                @*<td>
+                @Html.DisplayFor(modelItem => item.ResumePath)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.AdditionalDocumentsPath)
+            </td>*@
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DateRegistered)
+                                </td>
+                                @*                                     <td class="edit-icon">
+                                        <a asp-controller="Application" asp-action="Edit" asp-route-id="@item.Id"><i class="fas fa-edit" style="color: black;"></i></a>
+                                    </td> *@
+                                <td class="details-icon">
+                                    <a asp-controller="Application" asp-action="Details" asp-route-id="@item.Id"><i class="fas fa-user" style="color: black;"></i></a>
+                                </td>
+                                @*                                     <td class="delete-icon">
+                                        <a asp-controller="Application" asp-action="Delete" asp-route-id="@item.Id"><i class="fas fa-trash" style="color: black;"></i></a>
+                                    </td> *@
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="total-count">
+                Total Users: <span id="totalUsers">100</span>
+                <div class="pagination">
+                    <button id="prevBtn" onclick="changePage(-1)" disabled>Previous</button>
+                    <span class="page-number" id="pageNumber">Page 1</span>
+                    <button id="nextBtn" onclick="changePage(1)">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let rowsPerPage = 10;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const sidebar = document.querySelector(".sidebar");
+            const toggleBtn = document.querySelector(".toggle-btn");
+            const searchInput = document.getElementById("searchInput");
+            const tableBody = document.getElementById("tableBody");
+            const totalUsers = document.getElementById("totalUsers");
+            const userLimit = document.getElementById("userLimit");
+            const pageNumber = document.getElementById("pageNumber");
+            const logOutDiv = document.getElementById("logOutDiv");
+            const logPanel = document.querySelector(".log-panel");
+
+            // Check local storage for sidebar state
+            const sidebarState = localStorage.getItem('sidebarActive');
+            if (sidebarState === 'true') {
+                sidebar.classList.add('active');
+            }
+
+            toggleBtn.addEventListener("click", function () {
+                sidebar.classList.toggle("active");
+                // Save the sidebar state to local storage
+                localStorage.setItem('sidebarActive', sidebar.classList.contains('active'));
+            });
+
+            searchInput.addEventListener("keyup", function () {
+                let filter = searchInput.value.toLowerCase();
+                let rows = tableBody.getElementsByTagName("tr");
+                let visibleCount = 0;
+
+                for (let row of rows) {
+                    let textContent = row.textContent.toLowerCase();
+                    if (textContent.includes(filter)) {
+                        row.style.display = "";
+                        visibleCount++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                }
+
+                totalUsers.textContent = visibleCount; // Update the total count
+            });
+
+            userLimit.addEventListener("change", function () {
+                rowsPerPage = parseInt(userLimit.value);
+                currentPage = 1; // Reset to first page
+                updateTable();
+            });
+
+            updateTable(); // Initial table update
+
+            // LOG PANEL FUNCTIONALITY - Updated to match Dashboard implementation
+            // Initially hide the log-panel
+            logPanel.style.display = "none";
+
+            // Toggle log-panel when clicking log-out div
+            logOutDiv.addEventListener("click", function (event) {
+                event.stopPropagation(); // Prevent event bubbling
+                if (logPanel.style.display === "none" || logPanel.style.display === "") {
+                    logPanel.style.display = "block";
+                } else {
+                    logPanel.style.display = "none";
+                }
+            });
+
+            // Close log panel when clicking outside
+            document.addEventListener("click", function(event) {
+                if (!logOutDiv.contains(event.target) && !logPanel.contains(event.target)) {
+                    logPanel.style.display = "none";
+                }
+            });
+        });
+
+        function updateTable() {
+            const rows = document.querySelectorAll("#tableBody tr");
+            const totalRows = rows.length;
+            const totalPages = Math.ceil(totalRows / rowsPerPage);
+
+            // Hide all rows
+            rows.forEach(row => row.style.display = "none");
+
+            // Calculate start and end index for current page
+            const start = (currentPage - 1) * rowsPerPage;
+            const end = start + rowsPerPage;
+
+            // Show rows for the current page
+            for (let i = start; i < end && i < totalRows; i++) {
+                rows[i].style.display = "";
+            }
+
+            // Update total users count
+            const visibleCount = Array.from(rows).filter(row => row.style.display !== "none").length;
+            document.getElementById("totalUsers").textContent = visibleCount;
+
+            // Update pagination buttons
+            document.getElementById("prevBtn").disabled = currentPage === 1;
+            document.getElementById("nextBtn").disabled = currentPage === totalPages;
+
+            // Update page number display
+            document.getElementById("pageNumber").textContent = `Page ${currentPage}`;
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            updateTable();
+        }
+
+        // Modified to exclude the log-out div from navigation redirection
+        document.addEventListener("DOMContentLoaded", function () {
+            const links = document.querySelectorAll("a:not(.log-out a):not(.log-panel a)");
+
+            links.forEach(link => {
+                link.addEventListener("click", function (e) {
+                    // Only prevent default for sidebar navigation links
+                    if (this.closest('.sidebar')) {
+                        e.preventDefault(); // Prevent default navigation
+                        const href = this.getAttribute("href");
+
+                        if (href && href !== "#") {
+                            document.body.classList.add("fade-out");
+
+                            setTimeout(() => {
+                                window.location.href = href;
+                            }, 500); // Wait for animation to finish
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+

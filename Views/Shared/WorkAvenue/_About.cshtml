@@ -1,0 +1,600 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('@Url.Content("~/img/about-bg9.png")') no-repeat center center fixed;
+            background-size: cover; /* Ensures the full image is visible without cropping */
+            width: 100%;
+            height: 100vh;
+            overflow-x: hidden;
+            animation: fadeIn .75s ease-in-out forwards;
+        }
+
+
+
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 0;
+            z-index: 1000;
+            background: transparent;
+            transition: background 0.3s ease-in-out; /* Smooth transition */
+        }
+
+            header.scrolled {
+                background: rgba(0, 0, 0, 0.4); /* Darker background */
+            }
+
+        .logo {
+            height: 50px;
+            width: 100px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 5px rgb(0, 0, 0, 0.3));
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+            nav ul li {
+                position: relative;
+            }
+
+                nav ul li a {
+                    text-decoration: none;
+                    color: white;
+                    font-weight: 400;
+                    font-size: 16px;
+                    transition: 0.3s;
+                }
+
+                    nav ul li a:hover::after,
+                    nav ul li a.active::after {
+                        content: "";
+                        position: absolute;
+                        left: 0;
+                        bottom: -5px;
+                        width: 100%;
+                        height: 3px;
+                        background-color: white;
+                    }
+
+        .nav-title {
+            visibility: hidden; /* Instead of display: none */
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+            position: fixed;
+            left: 40px; /* Adjust as needed */
+            padding-top: 20px;
+        }
+
+            .nav-title span {
+                color: #ffcc00;
+            }
+
+        header.scrolled .nav-title {
+            visibility: visible; /* Instead of display: block */
+            opacity: 1; /* Fade in smoothly */
+        }
+
+        .container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        .left {
+            width: 50%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            animation-name: left;
+            animation-duration: 2s;
+        }
+
+            .left::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+            .left h2 {
+                position: relative;
+                color: white;
+                font-size: 40px;
+                font-weight: bold;
+            }
+
+                .left h2 span {
+                    color: #ffcc00;
+                }
+
+        .right {
+            width: 50%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background-color: rgba(154, 12, 12, 0.5);
+            animation-name: right;
+            animation-duration: 2s;
+        }
+
+            .right h2 {
+                font-size: 52px;
+                font-weight: bold;
+                margin-bottom: 20px;
+                margin-top: 100px;
+                text-align: center;
+            }
+
+                .right h2 span {
+                    color: #ffcc00;
+                }
+
+            .right p {
+                font-size: 24px;
+                line-height: 1.6;
+                text-align: justify;
+                max-width: 88%;
+                margin-top: 20px;
+            }
+
+        .next {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            padding: 0 85px 0 85px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+
+            .next::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('@Url.Content("~/img/about-bg.png")') no-repeat center fixed;
+                background-size: cover;
+                filter: brightness(50%);
+                z-index: 1;
+            }
+
+            .next h3 {
+                font-size: 40px;
+                font-weight: bold;
+                color: white;
+                position: relative;
+                z-index: 1;
+                max-width: 800px;
+                margin-left: 50px;
+                margin-top: 80px;
+            }
+
+            .next p {
+                font-size: 20px;
+                color: white;
+                position: relative;
+                z-index: 1;
+                max-width: 800px;
+                text-align: justify;
+                text-indent: 10%;
+                margin: 45px 55px 55px 55px;
+            }
+
+            .next .img1 {
+                height: 250px;
+                width: 400px;
+                position: relative;
+                z-index: 3;
+                margin: 120px 80px 0 80px;
+                box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                border-radius: 25px;
+            }
+
+            .next .left1 {
+                margin: 150px 0 0 0;
+                box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                position: relative;
+                z-index: 3;
+                height: 500px;
+                background: rgba(0, 0, 0, 0.3); /* Darker background */
+                border-radius: 25px;
+                overflow-y: scroll; /* Add the ability to scroll */
+            }
+
+                .next .left1::-webkit-scrollbar {
+                    display: none;
+                }
+
+            .next .right1 {
+                width: 500px;
+                margin-top: 160px;
+            }
+
+        span {
+            color: #ffcc00;
+        }
+
+        .next1 {
+            z-index: 3;
+            width: 100vw;
+            height: 600px;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            padding: 0 85px 0 85px;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+        }
+
+            .next1::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: url('@Url.Content("~/img/about-bg.png")') no-repeat center fixed;
+                background-size: cover;
+                filter: brightness(50%);
+                z-index: 1;
+            }
+
+            .next1 h3 {
+                font-size: 40px;
+                font-weight: bold;
+                color: white;
+                position: relative;
+                z-index: 1;
+                max-width: 800px;
+                margin-left: 50px;
+                margin-top: 80px;
+            }
+
+            .next1 p {
+                font-size: 20px;
+                color: white;
+                position: relative;
+                z-index: 1;
+                max-width: 800px;
+                text-align: justify;
+                text-indent: 10%;
+                margin: 45px 55px 55px 55px;
+            }
+
+            .next1 .right2 {
+                margin: 150px 0 0 0;
+                box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                position: relative;
+                z-index: 3;
+                height: 250px;
+                background: rgba(0, 0, 0, 0.3); /* Darker background */
+                border-radius: 25px;
+            }
+
+            .next1 .left2 {
+                width: 500px;
+                margin-top: 160px;
+            }
+
+            .next1 .img1 {
+                height: 250px;
+                width: 400px;
+                position: relative;
+                z-index: 3;
+                margin: 0 80px 0 40px;
+                box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                border-radius: 25px;
+            }
+
+        .slide {
+            margin-top: -400px;
+            z-index: 3;
+            height: 100vh;
+            position: relative;
+            margin: 70px auto;
+            display: flex;
+            flex-direction: row;
+            padding: 0 85px 0 85px;
+            min-width: 100vw;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgb(77,0,0);
+            background: linear-gradient(180deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 10%, rgba(255,0,0,1) 92%);
+            filter: brightness(80%);
+            z-index: 1;
+        }
+
+        .slide h3 {
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin-left: 50px;
+            margin-top: 80px;
+        }
+
+        .slide p {
+            font-size: 20px;
+            color: white;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            text-align: justify;
+            text-indent: 10%;
+            margin: 45px 55px 55px 55px;
+        }
+
+        .slide .content1 {
+            margin: 150px 0 0 0;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 3;
+            height: max-content;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3); /* Darker background */
+            border-radius: 25px;
+        }
+
+        .slide .content2 {
+            margin: 150px 0 0 0;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 3;
+            height: max-content;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3); /* Darker background */
+            border-radius: 25px;
+        }
+
+        .slide .content3 {
+            margin: 150px 0 0 0;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 3;
+            height: max-content;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3); /* Darker background */
+            border-radius: 25px;
+        }
+
+        .slide .content4 {
+            margin: 150px 0 0 0;
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 3;
+            height: max-content;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3); /* Darker background */
+            border-radius: 25px;
+        }
+
+        .slider-container {
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 400vw; /* Adjust based on number of slides */
+        }
+
+        .button-container {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between; /* Align buttons to both ends */
+            align-items: center;
+            transform: translateY(-50%); /* Center vertically */
+            pointer-events: none; /* Prevent blocking clicks on slides */
+            transition: 0.5s;
+        }
+
+            .button-container button {
+                background-color: #f1c100;
+                color: white;
+                border: none;
+                height: 40px;
+                width: 100px;
+                cursor: pointer;
+                font-size: 16px;
+                border-radius: 20px;
+                pointer-events: auto; /* Allow clicking */
+                box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+                font-weight: bold;
+            }
+
+                .button-container button:hover {
+                    background: none;
+                }
+
+
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -1000px;
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -1000px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        #left {
+            margin-left: 100px;
+        }
+
+        #right {
+            margin-right: 100px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="nav-title">Work Avenue and <span>Business Solutions Inc.</span></h1>
+        <img class="logo" src="~/img/Logo.png">
+        <nav>
+            <ul>
+                <li><a asp-action="Index">Home</a></li>
+                <li><a asp-action="About" class="active">About</a></li>
+                <li><a asp-action="Contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+           document.addEventListener("DOMContentLoaded", function () {
+            // Select navigation links
+            const navLinks = document.querySelectorAll("nav ul li a");
+
+            // Add click event listener to each link
+            navLinks.forEach(link => {
+                link.addEventListener("click", function (event) {
+                    event.preventDefault(); // Prevent immediate navigation
+                    const targetUrl = this.href; // Store the target URL
+
+                    // Apply fade-out animation
+                    document.body.style.animation = "fadeOut 0.5s forwards";
+
+                    setTimeout(() => {
+                        window.location.href = targetUrl; // Redirect after animation
+                    }, 500);
+                });
+            });
+
+            // Header scroll effect
+            let header = document.querySelector("header");
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 50) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            });
+        });
+        /*scroll function*/
+        let currentIndex = 0;
+            const slides = document.querySelectorAll('.slide');
+            const totalSlides = slides.length;
+
+            function moveSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                document.querySelector('.slider').style.transform = `translateX(-${index * 100}vw)`;
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                moveSlide(currentIndex + 1);
+            }
+
+            function prevSlide() {
+                moveSlide(currentIndex - 1);
+            }
+
+            setInterval(nextSlide, 8000); // Auto-slide every 5 seconds
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

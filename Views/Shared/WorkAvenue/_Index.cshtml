@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+    <style>
+        @@keyframes fadeOut {
+            from
+
+        {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+
+        }
+
+        /* Alert Notifications Styles */
+        .alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            z-index: 99999;
+            min-width: 350px;
+            max-width: 600px;
+            animation: slideDown 0.4s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .alert-logout-success {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border: 2px solid #dc3545;
+            color: #721c24;
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.3);
+        }
+
+        .alert-icon {
+            font-size: 24px;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        .alert-message {
+            flex: 1;
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .alert-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        .alert-logout-success .alert-close {
+            color: #721c24;
+        }
+
+            .alert-logout-success .alert-close:hover {
+                background-color: rgba(114, 28, 36, 0.1);
+                transform: scale(1.1);
+            }
+
+        @@keyframes slideDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translate(-50%, -30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        }
+
+        @@keyframes bounce {
+            0%, 20%, 50%, 80%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        40% {
+            transform: translateY(-5px);
+        }
+
+        60% {
+            transform: translateY(-3px);
+        }
+
+        }
+
+        .alert.fade-out {
+            animation: fadeOut 0.4s ease-out forwards;
+        }
+
+        @@keyframes fadeOut {
+            to
+
+        {
+            opacity: 0;
+            transform: translate(-50%, -30px);
+        }
+
+        }
+
+        /* Stack multiple alerts */
+        .alert:nth-of-type(2) {
+            top: 90px;
+        }
+
+        .alert:nth-of-type(3) {
+            top: 160px;
+        }
+
+        .alert:nth-of-type(4) {
+            top: 230px;
+        }
+    </style>
+</head>
+<body>
+    @* Logout Success Alert *@
+    @if (TempData["LogoutSuccessMessage"] != null)
+    {
+        <div class="alert alert-logout-success" id="logoutSuccessNotification">
+            <span class="alert-icon">👋</span>
+            <span class="alert-message">@TempData["LogoutSuccessMessage"]</span>
+            <button class="alert-close" onclick="closeAlert('logoutSuccessNotification')">&times;</button>
+        </div>
+    }
+
+    <img class="left" src="~/img/lp.png">
+    <img class="right" src="~/img/rp.png">
+    <header>
+        <h1 class="nav-title">Work Avenue and <span>Business Solutions Inc.</span></h1>
+        <img class="logo" src="~/img/Logo.png">
+        <nav>
+            <ul>
+                <li><a style="text-decoration: none; color: white;" asp-action="Index" class="active">Home</a></li>
+                <li><a style="text-decoration: none; color: white;" asp-action="About">About</a></li>
+                <li><a style="text-decoration: none; color: white;" asp-action="Contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 id="title">WORK <span>AVENUE</span></h1>
+        <h3 id="sub-t">AND BUSINESS SOLUTIONS INC.</h3>
+        <p id="sub-2">Providing avenue to success.</p>
+        <a class="btn">APPLY FOR A JOB</a>
+
+        <div class="modal" id="loginModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>You need to log in first.</h3>
+                <a asp-action="Login" class="btn-login">Login</a>
+
+                <h3 class="adjust">Don't have an account?   <a class="adjust1" asp-controller="Registration" asp-action="Create">Register here</a></h3>
+            </div>
+        </div>
+
+        <h1 class="space">OUR <span>SERVICES</span></h1>
+
+        <h3 class="wah">
+            The services of Work Avenue and Business Solutions Incorporated include, but not be limited to, sourcing, researching, screening, preliminary and in-depth interview, testing and evaluation of agents, non-agents, technical and executive positions.
+        </h3>
+
+        <h1 class="space">PRE-ENDORSEMENT <span>PROCEDURES</span></h1>
+
+        <h3 class="wah">We conduct our own initial screening stage and/or align with the initial interview process of our clients. The candidates undergo:</h3>
+
+        <div class="img-tab">
+            <img id="resize" src="~/img/interview.png">
+            <img src="~/img/typing.png">
+            <img src="~/img/evaluation.png">
+            <img id="resize" src="~/img/psycho.png">
+        </div>
+
+        <div class="txt-tab">
+            <h3>Initial and Final Interviews</h3>
+            <h3>Test Administration</h3>
+            <h3>Background Investigation</h3>
+            <h3>Psychological Interview</h3>
+        </div>
+
+        <div class="sub">
+            <p id="s-l">Language and Grammar Proficiency, Typing, and Internet Navigation Tests</p>
+            <p>Standard background check information needed (complete name, complete address, court cases, education, employment background – most recent which includes salary, tenure, reason for leaving employer, clearance from last employer and performance feedback).</p>
+            <p>(Exclusive to Kasambahay applicants)</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const navLinks = document.querySelectorAll("nav ul li a");
+            const applyButton = document.querySelector(".btn");
+            const loginModal = document.getElementById("loginModal");
+            const closeModal = document.querySelector(".close");
+
+            function applyFadeOut(event, targetUrl) {
+                event.preventDefault();
+                document.body.classList.add("fade-out");
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 500);
+            }
+
+            navLinks.forEach(link => {
+                // Check for links that should have the animation applied
+                if (link.getAttribute("href").includes("/WorkAvenue/Index") || link.getAttribute("href").includes("/WorkAvenue/About")) {
+                    link.addEventListener("click", function (event) {
+                        applyFadeOut(event, this.href);
+                    });
+                }
+            });
+
+            applyButton.addEventListener("click", function () {
+                loginModal.style.display = "flex";
+            });
+
+            closeModal.addEventListener("click", function () {
+                loginModal.style.display = "none";
+            });
+
+            window.addEventListener("click", function (event) {
+                if (event.target === loginModal) {
+                    loginModal.style.display = "none";
+                }
+            });
+
+            let header = document.querySelector("header");
+            window.addEventListener("scroll", function () {
+                if (window.scrollY > 50) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            });
+
+            // Alert Management - Logout success alert
+            const logoutAlert = document.getElementById('logoutSuccessNotification');
+
+            // Logout success alert stays for 5 seconds
+            if (logoutAlert) {
+                setTimeout(() => {
+                    if (logoutAlert && !logoutAlert.classList.contains('fade-out')) {
+                        closeAlert('logoutSuccessNotification');
+                    }
+                }, 5000);
+            }
+        });
+
+        // Alert close function
+        function closeAlert(alertId) {
+            const alert = document.getElementById(alertId);
+            if (alert) {
+                alert.classList.add('fade-out');
+                setTimeout(() => alert.remove(), 400);
+            }
+        }
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,406 @@
+﻿@model Work_Avenue.Models.Registration
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Account Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: rgb(77,0,0);
+            background: linear-gradient(0deg, rgba(77,0,0,1) 0%, rgba(183,12,12,1) 5%, rgba(255,0,0,1) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0px 5px 10px 0px rgba(0, 0, 0, 0.5);
+            font-size: 17px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: max-content;
+            height: max-content;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 20px;
+            color: #f1c100;
+        }
+
+        .edit-form {
+            overflow: auto;
+        }
+
+        .container .edit-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .container .edit-form .form-groups {
+            margin-bottom: 15px;
+        }
+
+        .edit-form label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 200px;
+            border-radius: 4px;
+            font-size: 16px;
+            margin: 0 20px 0 20px;
+            border-radius: 5px;
+            padding: 10px;
+            outline: none;
+            border: 3px solid #ccc;
+            transition: 0.5s;
+        }
+
+        .edit-form input:focus {
+            border: solid 3px #ffcc00;
+            outline: none;
+        }
+
+        .btn {
+            width: 150px;
+            height: 40px;
+            padding: 12px;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.5);
+            color: white;
+            background-color: #f1c100;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: 560px;
+        }
+
+            .btn:hover {
+                background: none;
+                color: white;
+            }
+
+        .name {
+            display: flex;
+        }
+
+        .area {
+            display: flex;
+        }
+
+        .login {
+            display: flex;
+        }
+
+        .password-section {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        #fname {
+            width: 220px;
+        }
+
+        #lname {
+            width: 220px;
+        }
+
+        #email {
+            width: 280px;
+        }
+
+        #c-number {
+            width: 280px;
+        }
+
+        #password {
+            width: 250px;
+        }
+
+        #confirm-password {
+            width: 250px;
+        }
+
+        .text-danger {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        @@keyframes left {
+            from
+
+        {
+            margin-left: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        @@keyframes right {
+            from
+
+        {
+            margin-right: -500px
+        }
+
+        to {
+            position: fixed;
+        }
+
+        }
+
+        img {
+            position: fixed;
+            width: 1600px;
+            height: 800px;
+            z-index: -1;
+        }
+
+        .right {
+            animation-name: right;
+            animation-duration: 3s;
+        }
+
+        .left {
+            animation-name: left;
+            animation-duration: 3s;
+        }
+
+        /* Fixed password toggle styles */
+        .password-input-container {
+            position: relative;
+            display: inline-block;
+        }
+
+            .password-input-container input {
+                padding-right: 50px; /* Make room for the icon */
+            }
+
+        .password-toggle-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+            .password-toggle-icon i {
+                font-size: 18px;
+                color: #555;
+                transition: color 0.3s ease-in-out;
+            }
+
+                .password-toggle-icon i:hover {
+                    color: #000;
+                }
+
+        .back-button {
+            font-size: 14px;
+            color: #ffcc00;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background-color: transparent;
+            box-shadow: none;
+            display: inline-flex;
+            align-items: center;
+            transition: 0.3s ease;
+            margin-bottom: 20px;
+            border: 1px solid #ffcc00;
+        }
+
+            .back-button:hover {
+                background-color: rgba(255, 204, 0, 0.1);
+            }
+
+            .back-button i {
+                margin-right: 5px;
+            }
+
+        .password-note {
+            font-size: 12px;
+            color: #ccc;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <img class="left" src="~/img/logbgleft.png">
+    <img class="right" src="~/img/logbgright.png">
+    <div class="container">
+        <a asp-controller="Applicant" asp-action="Index" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+
+        <h1>Edit Account Details</h1>
+        <h3>Profile</h3>
+        <br>
+
+        <form asp-controller="Registration" asp-action="Edit" method="post" class="edit-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="name">
+                <div class="form-group">
+                    <label asp-for="FirstName">First Name:</label>
+                    <input asp-for="FirstName" />
+                    <span asp-validation-for="FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="LastName">Last Name:</label>
+                    <input asp-for="LastName" />
+                    <span asp-validation-for="LastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="area">
+                <div class="form-group">
+                    <label asp-for="Barangay">Barangay:</label>
+                    <input asp-for="Barangay" />
+                    <span asp-validation-for="Barangay" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Municipality">Municipality:</label>
+                    <input asp-for="Municipality" />
+                    <span asp-validation-for="Municipality" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Province">Province:</label>
+                    <input asp-for="Province" />
+                    <span asp-validation-for="Province" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="login">
+                <div class="form-groups">
+                    <label asp-for="Email">Email Address:</label>
+                    <input asp-for="Email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-groups">
+                    <label asp-for="PhoneNumber">Contact Number:</label>
+                    <input asp-for="PhoneNumber" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+            </div>
+
+            <!-- Fixed Password Change Section -->
+            <div class="password-section">
+                <div class="form-groups">
+                    <label asp-for="Password">New Password (optional):</label>
+                    <div class="password-input-container">
+                        <input asp-for="Password" type="password" />
+                        <div style="right: 30px;" class="password-toggle-icon" onclick="togglePassword(this)">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                    </div>
+                    <div class="password-note">Leave blank to keep current password</div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-groups">
+                    <label asp-for="ConfirmPassword">Confirm New Password:</label>
+                    <div class="password-input-container">
+                        <input asp-for="ConfirmPassword" type="password" />
+                        <div style="right: 30px;" class="password-toggle-icon" onclick="togglePassword(this)">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                    </div>
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+
+    <div>
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        // Fixed password visibility toggle functionality
+        function togglePassword(toggleIcon) {
+            const inputField = toggleIcon.parentElement.querySelector('input');
+            const iconElement = toggleIcon.querySelector("i");
+
+            if (inputField.type === "password") {
+                inputField.type = "text";
+                iconElement.classList.remove("fa-eye-slash");
+                iconElement.classList.add("fa-eye");
+            } else {
+                inputField.type = "password";
+                iconElement.classList.remove("fa-eye");
+                iconElement.classList.add("fa-eye-slash");
+            }
+        }
+
+        // Add form validation on submit
+        document.querySelector('.edit-form').addEventListener('submit', function(e) {
+            const password = document.querySelector('input[name="Password"]').value;
+            const confirmPassword = document.querySelector('input[name="ConfirmPassword"]').value;
+
+            // If either field has a value, both must be filled and match
+            if (password || confirmPassword) {
+                if (!password) {
+                    alert('Please enter a password');
+                    e.preventDefault();
+                    return false;
+                }
+                if (!confirmPassword) {
+                    alert('Please confirm your password');
+                    e.preventDefault();
+                    return false;
+                }
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match');
+                    e.preventDefault();
+                    return false;
+                }
+                if (password.length < 6) {
+                    alert('Password must be at least 6 characters long');
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
